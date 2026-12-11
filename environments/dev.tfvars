@@ -4,7 +4,7 @@ aws_region  = "ap-southeast-2"
 vpc_cidr = "10.0.0.0/16"
 
 subnets = {
-   public_a = {
+  public_a = {
     cidr_block        = "10.0.1.0/24"
     availability_zone = "ap-southeast-2a"
     map_public_ip     = true
@@ -28,21 +28,21 @@ subnets = {
   app_b = {
     cidr_block        = "10.0.12.0/24"
     availability_zone = "ap-southeast-2b"
-     map_public_ip     = false
+    map_public_ip     = false
     tier              = "app"
   }
 
   db_a = {
     cidr_block        = "10.0.21.0/24"
     availability_zone = "ap-southeast-2a"
-     map_public_ip     = false
+    map_public_ip     = false
     tier              = "db"
   }
 
   db_b = {
     cidr_block        = "10.0.22.0/24"
     availability_zone = "ap-southeast-2b"
-     map_public_ip     = false
+    map_public_ip     = false
     tier              = "db"
   }
 }
