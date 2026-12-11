@@ -55,6 +55,3 @@ instance_type = "t3.micro"
 db_instance_class    = "db.t3.micro"
 db_allocated_storage = 20
 db_multi_az          = false
-key_name             = "devops-key"
-
-s3_bucket_name = "demo-bucket-vk-18"
