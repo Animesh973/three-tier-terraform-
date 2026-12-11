@@ -1,47 +1,20 @@
 environment = "prod"
 aws_region  = "ap-southeast-2"
-vpcs = {
-  vpc1 = {
-    cidr_block = "10.20.0.0/16"
-  }
+vpc_cidr    = "10.20.0.0/16"
+subnet_cidrs = {
+  public_a = "10.20.1.0/24"
+  public_b = "10.20.2.0/24"
 
-  vpc2 = {
-    cidr_block = "10.220.0.0/16"
-  }
+  app_a = "10.20.11.0/24"
+  app_b = "10.20.12.0/24"
+
+  db_a = "10.20.21.0/24"
+  db_b = "10.20.22.0/24"
 }
-subnets = {
-  vpc1_public = {
-    cidr_block        = "10.20.1.0/24"
-    availability_zone = "ap-southeast-2a"
-    public            = true
-    map_public_ip     = true
-    vpc_key           = "vpc1"
-  }
 
-  vpc1_private = {
-    cidr_block        = "10.20.2.0/24"
-    availability_zone = "ap-southeast-2a"
-    public            = false
-    map_public_ip     = false
-    vpc_key           = "vpc1"
-  }
-
-  vpc2_private = {
-    cidr_block        = "10.220.1.0/24"
-    availability_zone = "ap-southeast-2a"
-    public            = false
-    map_public_ip     = false
-    vpc_key           = "vpc2"
-  }
-
-  vpc2_public = {
-    cidr_block        = "10.220.2.0/24"
-    availability_zone = "ap-southeast-2a"
-    public            = true
-    map_public_ip     = true
-    vpc_key           = "vpc2"
-  }
-}
+db_instance_class    = "db.t3.micro"
+db_allocated_storage = 20
+db_multi_az          = true
 
 key_name      = "devops-key"
 instance_type = "t3.micro"

@@ -4,9 +4,7 @@ resource "aws_subnet" "main" {
   availability_zone       = var.availability_zone
   map_public_ip_on_launch = var.map_public_ip
 
-  tags = {
-    Name        = var.subnet_name
-    Environment = var.environment
-  }
-
+  tags = merge(var.common_tags, {
+    Name = var.subnet_name
+  })
 }

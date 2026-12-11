@@ -23,3 +23,6 @@ variable "ssh_source_cidr" {
   description = "CIDR allowed to access SSH"
   type        = string
 }
+variable "common_tags" {
+  type = map(string)
+}

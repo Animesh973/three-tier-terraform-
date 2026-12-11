@@ -18,7 +18,7 @@ jobs:
 
   plan-dev:
     name: Plan DEV
-    runs-on: [self-hosted, linux, x64, terraform]
+      runs-on: [self-hosted, linux, x64, terraform]
 
     steps:
       - name: Checkout repository
