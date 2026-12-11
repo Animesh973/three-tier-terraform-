@@ -52,7 +52,6 @@ jobs:
         run: |
           terraform plan \
             -var-file="environments/dev.tfvars" \
-            -var="admin_cidr=${{ secrets.ADMIN_CIDR }}" \
             -out=dev.tfplan
 
       - name: Upload DEV plan
@@ -125,7 +124,6 @@ jobs:
         run: |
           terraform plan \
             -var-file="environments/prod.tfvars" \
-            -var="admin_cidr=${{ secrets.ADMIN_CIDR }}" \
             -out=prod.tfplan
 
       - name: Upload PROD plan
