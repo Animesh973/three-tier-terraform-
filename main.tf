@@ -170,29 +170,80 @@ resource "aws_lb_target_group_attachment" "app" {
   port             = 8080
 }
 
-# Create RDS database
-module "database" {
-  source = "./modules/db"
+# Get existing runner VPC
+data "aws_vpc" "runner" {
+  id = var.runner_vpc_id
+}
 
-  name = local.name_prefix
+# Get existing runner EC2
+data "aws_instance" "runner" {
+  filter {
+    name   = "tag:Name"
+    values = [var.runner_instance_name]
+  }
 
-  vpc_id = module.vpc.vpc_id
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.runner.id]
+  }
 
-  subnet_ids = [
-    module.subnets["db_a"].subnet_id,
-    module.subnets["db_b"].subnet_id
-  ]
+  filter {
+    name   = "instance-state-name"
+    values = ["running"]
+  }
+}
 
-  security_group_id   = module.security.db_security_group_id
-  db_name             = var.db_name
-  db_username         = var.db_username
-  instance_class      = var.db_instance_class
-  allocated_storage   = var.db_allocated_storage
-  multi_az            = var.db_multi_az
-  deletion_protection = var.db_deletion_protection
-  skip_final_snapshot = var.db_skip_final_snapshot
+# Get route table associated with runner subnet
+data "aws_route_table" "runner" {
+  subnet_id = data.aws_instance.runner.subnet_id
+}
 
-  final_snapshot_identifier = var.db_skip_final_snapshot ? null : var.db_final_snapshot_identifier
+# Create VPC Peering between runner VPC and DEV VPC
+resource "aws_vpc_peering_connection" "runner_to_dev" {
+  count = var.environment == "dev" ? 1 : 0
 
-  common_tags = local.common_tags
+  vpc_id      = data.aws_vpc.runner.id
+  peer_vpc_id = module.vpc.vpc_id
+
+  auto_accept = true
+
+  tags = {
+    Name        = "runner-to-dev-peering"
+    Environment = var.environment
+    ManagedBy   = "Terraform"
+  }
+}
+# Allow DEV application subnets to reach runner VPC
+resource "aws_route" "app_to_runner" {
+  count = var.environment == "dev" ? 1 : 0
+
+  route_table_id         = aws_route_table.this["app"].id
+  destination_cidr_block = data.aws_vpc.runner.cidr_block
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.runner_to_dev[0].id
+}
+# Allow runner subnet to reach DEV VPC
+resource "aws_route" "runner_to_dev" {
+  count = var.environment == "dev" ? 1 : 0
+
+  route_table_id         = data.aws_route_table.runner.id
+  destination_cidr_block = var.vpc_cidr
+
+  vpc_peering_connection_id = aws_vpc_peering_connection.runner_to_dev[0].id
+}
+# Allow MySQL from DEV application subnets
+resource "aws_vpc_security_group_ingress_rule" "runner_mysql_from_app" {
+  for_each = var.environment == "dev" ? {
+    app_a = var.subnets["app_a"].cidr_block
+    app_b = var.subnets["app_b"].cidr_block
+  } : {}
+
+  security_group_id = var.runner_security_group_id
+
+  cidr_ipv4   = each.value
+  from_port   = 3306
+  to_port     = 3306
+  ip_protocol = "tcp"
+
+  description = "MySQL access from DEV ${each.key}"
 }

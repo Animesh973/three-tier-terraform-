@@ -50,8 +50,5 @@ security_group = {
   security_group_description = "Security group for three-tier architecture"
 }
 
-instance_type = "t3.micro"
-
-db_instance_class    = "db.t3.micro"
-db_allocated_storage = 20
-db_multi_az          = false
+instance_type        = "t3.micro"
+runner_instance_name = "GithubRunner"

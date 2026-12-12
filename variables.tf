@@ -36,55 +36,29 @@ variable "instance_type" {
   default     = "t3.micro"
 }
 
-variable "db_name" {
-  description = "RDS database name."
-  type        = string
-  default     = "appdb"
-}
-
-variable "db_username" {
-  description = "RDS master username."
-  type        = string
-  default     = "appadmin"
-}
-
-variable "db_instance_class" {
-  description = "RDS instance class."
-  type        = string
-  default     = "db.t3.micro"
-}
-
-variable "db_allocated_storage" {
-  description = "RDS allocated storage in GiB."
-  type        = number
-  default     = 20
-}
-
-variable "db_multi_az" {
-  description = "Enable Multi-AZ for RDS."
-  type        = bool
-  default     = false
-}
-
-variable "db_deletion_protection" {
-  description = "Enable RDS deletion protection."
-  type        = bool
-  default     = false
-}
-
-variable "db_skip_final_snapshot" {
-  description = "Skip final snapshot when deleting RDS."
-  type        = bool
-  default     = true
-}
-
-variable "db_final_snapshot_identifier" {
-  description = "Final snapshot identifier when deleting RDS."
-  type        = string
-  default     = "three-tier-final-snapshot"
-}
 variable "security_group" {
   type = object({
     security_group_description = string
   })
+}
+variable "runner_vpc_id" {
+  description = "Existing VPC where the MySQL runner EC2 is deployed."
+  type        = string
+  default     = "vpc-098cf1933c17c6f66"
+}
+
+variable "runner_instance_id" {
+  description = "Existing GitHub Actions runner EC2 instance ID."
+  type        = string
+  default     = "i-0bd02e59790a03e8b"
+}
+
+variable "runner_security_group_id" {
+  description = "Security group attached to the MySQL runner EC2."
+  type        = string
+  default     = "sg-0510e7169426de6ce"
+}
+variable "runner_instance_name" {
+  description = "Name tag of the existing GitHub Actions runner EC2."
+  type        = string
 }
