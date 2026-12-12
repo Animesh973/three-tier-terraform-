@@ -197,7 +197,8 @@ data "aws_instance" "runner" {
 
 # Get route table associated with runner subnet
 data "aws_route_table" "runner" {
-  subnet_id = data.aws_instance.runner.subnet_id
+  count     = var.environment == "dev" ? 1 : 0
+  subnet_id = data.aws_instance.runner[0].subnet_id
 }
 
 # Create VPC Peering between runner VPC and DEV VPC
@@ -228,7 +229,7 @@ resource "aws_route" "app_to_runner" {
 resource "aws_route" "runner_to_dev" {
   count = var.environment == "dev" ? 1 : 0
 
-  route_table_id         = data.aws_route_table.runner.id
+  route_table_id         = data.aws_route_table.runner[0].id
   destination_cidr_block = var.vpc_cidr
 
   vpc_peering_connection_id = aws_vpc_peering_connection.runner_to_dev[0].id

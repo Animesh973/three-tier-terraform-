@@ -61,5 +61,5 @@ variable "runner_security_group_id" {
 variable "runner_instance_name" {
   description = "Name tag of the existing GitHub Actions runner EC2."
   type        = string
-    default     = null
+  default     = null
 }
