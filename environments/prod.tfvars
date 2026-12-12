@@ -44,6 +44,8 @@ subnets = {
     tier              = "db"
   }
 }
-
+security_group = {
+  security_group_description = "Security group for three-tier architecture"
+}
 instance_type = "t3.micro"
 
