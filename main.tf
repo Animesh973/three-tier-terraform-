@@ -177,6 +177,8 @@ data "aws_vpc" "runner" {
 
 # Get existing runner EC2
 data "aws_instance" "runner" {
+  count = var.environment == "dev" ? 1 : 0
+
   filter {
     name   = "tag:Name"
     values = [var.runner_instance_name]

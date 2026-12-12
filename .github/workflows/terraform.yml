@@ -123,6 +123,7 @@ jobs:
       - name: Terraform Plan PROD
         run: |
           terraform plan \
+            -input=false \
             -var-file="environments/prod.tfvars" \
             -out=prod.tfplan
 
